@@ -1,0 +1,40 @@
+# ===== macOS 系统垃圾文件 =====
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+.fseventsd
+.TemporaryItems
+.apdisk
+Icon?
+
+# ===== Windows / FAT32 U 盘残留 =====
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+System Volume Information/
+
+# ===== OpenCore 运行日志与备份 =====
+*.log
+EFI/OC/*.txt
+EFI/OC/Logs/
+EFI/OC/oldConfig.plist
+*.plist.bak
+*.bak
+*.orig
+*~
+config-*.plist
+
+# ===== 编辑器 / IDE / 工具杂项 =====
+.vscode/
+.idea/
+*.swp
+*.swo
+.fleet/
+*.iml
+
+# 说明：
+# - EFI/BOOT/.contentFlavour、EFI/OC/.contentFlavour、EFI/BOOT/.contentVisibility、EFI/OC/.contentVisibility 是 OpenCore/OpenCanopy 的合法配置，需保留跟踪，不要用 .* 整体忽略。
+# - EFI/OC/config.plist 含 SMBIOS（序列号/MLB/SystemUUID），公开仓库前请自行脱敏或改为私有仓库。
