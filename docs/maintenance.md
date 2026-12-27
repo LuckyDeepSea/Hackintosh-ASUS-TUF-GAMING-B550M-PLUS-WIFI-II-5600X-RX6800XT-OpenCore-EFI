@@ -2,11 +2,11 @@
 
 ## 更新 OpenCore
 
-当前 `OpenCore.efi`、`BOOTx64.efi` 及 `Drivers/OpenCanopy.efi`、`OpenRuntime.efi`、`ResetNvramEntry.efi`、`ToggleSipEntry.efi` 均为 1.0.9 开发版（master，2026-12-18 构建，对应 `OpenCorePkg-f2b0aba`）。官方 GitHub Releases 最新正式版为 1.0.8（2026-09-27）。
+当前 `OpenCore.efi`、`BOOTx64.efi` 及 `Drivers/OpenCanopy.efi`、`OpenRuntime.efi`、`ResetNvramEntry.efi`、`ToggleSipEntry.efi` 均为 1.0.9 开发版（master，2026-12-25 构建，对应 `OpenCorePkg-e1340b5`）。官方 GitHub Releases 最新正式版为 1.0.8（2026-09-27）。
 
 - 升级时，`OpenCore.efi`、`BOOTx64.efi`、上述 OpenCorePkg 驱动以及 `Resources` 整套换成同一版本。
 - `HfsPlus.efi` 是 Apple 原版 HFS+ 驱动，不由 OpenCorePkg 发布包提供，来自 OcBinaryData 的 `Drivers/HfsPlus.efi`（当前已是 OcBinaryData 最新版，2023-01-04 后无更新需求），升级 OpenCore 时保留即可。OpenCorePkg 另带开源替代品 `OpenHfsPlus.efi`，官方文档注明其约慢 3 倍且未经过安全审计，两者择一使用，不要同时加载。
-- 配置使用 `PlatformInfo/Generic/DeviceColors`（空数据）与 `UEFI/AppleInput/SimpleTextInputEx`（`Disabled`）；`ocvalidate` 需使用与 OpenCore 本体匹配的版本。当前配置已用 `OpenCorePkg-f2b0aba` 自带的 1.0.9 `ocvalidate` 校验，结果为 `No issues found`。
+- 配置使用 `PlatformInfo/Generic/DeviceColors`（空数据）与 `UEFI/AppleInput/SimpleTextInputEx`（`Disabled`）；`ocvalidate` 需使用与 OpenCore 本体匹配的版本。当前配置已用 `OpenCorePkg-e1340b5` 自带的 1.0.9 `ocvalidate` 校验，结果为 `No issues found`。
 - 官方 1.0.9 正式版发布后，可整套替换并重新运行匹配版本的 `ocvalidate`。
 
 ## 更新 AMD_Vanilla 内核补丁

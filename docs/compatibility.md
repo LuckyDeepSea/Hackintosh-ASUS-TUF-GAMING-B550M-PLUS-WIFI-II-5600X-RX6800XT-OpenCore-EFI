@@ -1,6 +1,6 @@
 # 兼容性说明
 
-实测环境：macOS 26.7.3（Build `25G342`，Darwin 25.6.0），OpenCore 1.0.9 开发版。更换硬件、系统版本或驱动版本后，表现可能不同。
+实测环境：macOS 26.7.5（Build `25G450`，Darwin 25.6.0），OpenCore 1.0.9 开发版。更换硬件、系统版本或驱动版本后，表现可能不同。
 
 ## 系统版本
 
@@ -24,7 +24,7 @@ macOS 26 Tahoe 是 Apple 最后一个支持 Intel（x86_64）的 macOS 版本；
 
 ## Apple 生态功能（Wi‑Fi / 蓝牙）
 
-使用板载 M.2 无线模块（Realtek RTL8852BE）提供的 Wi‑Fi 与同模块集成的蓝牙，不需要更换博通网卡。macOS 26.7.3 下实测：
+使用板载 M.2 无线模块（Realtek RTL8852BE）提供的 Wi‑Fi 与同模块集成的蓝牙，不需要更换博通网卡。macOS 26.7.5 下实测：
 
 - Wi‑Fi、蓝牙正常；
 - 隔空投送（AirDrop）正常；

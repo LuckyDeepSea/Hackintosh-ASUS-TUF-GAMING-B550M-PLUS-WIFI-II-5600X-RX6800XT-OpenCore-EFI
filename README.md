@@ -1,6 +1,6 @@
 # ASUS TUF GAMING B550M-PLUS WIFI II · Ryzen 5 5600X · RX 6800 XT 黑苹果 OpenCore EFI
 
-本仓库是一套针对下列硬件整理的 OpenCore 黑苹果 EFI 配置，对应 macOS Tahoe 26（macOS 26.7.3，Build `25G342`，Darwin 25.6.0），SMBIOS 为 `MacPro7,1`。
+本仓库是一套针对下列硬件整理的 OpenCore 黑苹果 EFI 配置，对应 macOS Tahoe 26（macOS 26.7.5，Build `25G450`，Darwin 25.6.0），SMBIOS 为 `MacPro7,1`。
 
 ## 硬件环境
 
@@ -18,18 +18,18 @@
 
 软件版本：
 
-- OpenCore：1.0.9 开发版（master，2026-12-18 构建）；官方 GitHub Releases 最新正式版为 1.0.8（2026-09-27）
+- OpenCore：1.0.9 开发版（master，2026-12-25 构建）；官方 GitHub Releases 最新正式版为 1.0.8（2026-09-27）
 - `AppleALC` 1.9.9、`RTLAirLink` / `RTLAirBridge` / `RTLAirLinkFront` 1.1.1、`SimpleHDA` 1.0.3，其余组件见 [docs/kexts-drivers.md](docs/kexts-drivers.md)
 
 ## 适用范围
 
-本仓库是基于上述硬件与 macOS 26.7.3 整理的 OpenCore 配置，仅在这套环境上验证过。同型号或相近硬件可以参考；其它硬件或 macOS 版本请按实际情况调整后使用。
+本仓库是基于上述硬件与 macOS 26.7.5 整理的 OpenCore 配置，仅在这套环境上验证过。同型号或相近硬件可以参考；其它硬件或 macOS 版本请按实际情况调整后使用。
 
 macOS 26 Tahoe 是 Apple 最后一个支持 Intel（x86_64）的 macOS 版本，从 macOS 27（Golden Gate）开始仅支持 Apple Silicon；本仓库仅按 macOS 26 配置和验证。
 
 ## 兼容性概览
 
-在 macOS 26.7.3 下：
+在 macOS 26.7.5 下：
 
 - 有线网卡 RTL8125B、无线网卡 RTL8852BE 与蓝牙均正常；隔空投送（AirDrop）、连续互通/接力（Handoff）、通用剪贴板（Universal Clipboard）等 Apple 生态功能可用。
 - 声卡 ALCS1200A（布局 31）、RX 6800 XT（含 DP 音频）、NVMe 系统盘工作正常；USB 端口映射由 `USBMap.kext` 负责，`PTXH` 11 个、`XHC0` 8 个端口按逐口插拔结果配置，板载蓝牙、AURA 灯、USB 音频与键鼠 HUB 正常工作，见 [docs/usb-mapping.md](docs/usb-mapping.md)。

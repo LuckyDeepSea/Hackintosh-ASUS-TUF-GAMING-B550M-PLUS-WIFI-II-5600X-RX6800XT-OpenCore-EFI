@@ -1,6 +1,6 @@
 # OpenCore 配置说明
 
-对应 `EFI/OC/config.plist` 当前内容。OpenCore 本体为 1.0.9 开发版（master，2026-12-18 构建）。配置包含 `PlatformInfo/Generic/DeviceColors`（空值）与 `UEFI/AppleInput/SimpleTextInputEx`（`Disabled`）。`ocvalidate` 需与 OpenCore 本体版本匹配，版本不匹配的校验器可能将这两个键报为未知 schema。
+对应 `EFI/OC/config.plist` 当前内容。OpenCore 本体为 1.0.9 开发版（master，2026-12-25 构建）。配置包含 `PlatformInfo/Generic/DeviceColors`（空值）与 `UEFI/AppleInput/SimpleTextInputEx`（`Disabled`）。`ocvalidate` 需与 OpenCore 本体版本匹配，版本不匹配的校验器可能将这两个键报为未知 schema。
 
 ## ACPI
 
@@ -220,12 +220,12 @@ OpenCore 处理 NVRAM 时先 Delete 再 Add，同名变量最终以 Add 的值�
 | 驱动 | 来源 | 版本/日期 | 作用 |
 | --- | --- | --- | --- |
 | `HfsPlus.efi` | Apple 原版（OcBinaryData） | 2023-01-04 | 读取 HFS+ 卷（安装盘、恢复盘等）；与 `OpenHfsPlus.efi` 功能相同，本配置只启用 `HfsPlus.efi` |
-| `OpenCanopy.efi` | OpenCorePkg | 2026-12-18 | OpenCanopy 图形引导界面 |
-| `OpenRuntime.efi` | OpenCorePkg | 2026-12-18 | OpenCore 运行时服务 |
-| `ResetNvramEntry.efi` | OpenCorePkg | 2026-12-18 | 提供“Reset NVRAM”系统项（辅助项） |
-| `ToggleSipEntry.efi` | OpenCorePkg | 2026-12-18 | 提供“Toggle SIP”项，切换 `csr-active-config`（辅助项） |
+| `OpenCanopy.efi` | OpenCorePkg | 2026-12-25 | OpenCanopy 图形引导界面 |
+| `OpenRuntime.efi` | OpenCorePkg | 2026-12-25 | OpenCore 运行时服务 |
+| `ResetNvramEntry.efi` | OpenCorePkg | 2026-12-25 | 提供“Reset NVRAM”系统项（辅助项） |
+| `ToggleSipEntry.efi` | OpenCorePkg | 2026-12-25 | 提供“Toggle SIP”项，切换 `csr-active-config`（辅助项） |
 
-后四个驱动与 `OpenCore.efi` 都是 2026-12-18 的 1.0.9-dev 构建（与 Dortania nightly `OpenCorePkg-f2b0aba` 哈希一致），应随 OpenCore 一起更新。`HfsPlus.efi` 为 OcBinaryData 最新版本（2023-01-04 后无更新需求），被 OpenCore 官方文档列为 Recommended；OpenCorePkg 自带的 `OpenHfsPlus.efi` 虽仍在维护，但官方文档注明其约慢 3 倍且未经过安全审计。两者二选一，不要同时加载。
+后四个驱动与 `OpenCore.efi` 都是 2026-12-25 的 1.0.9-dev 构建（与 Dortania nightly `OpenCorePkg-e1340b5` 哈希一致），应随 OpenCore 一起更新。`HfsPlus.efi` 为 OcBinaryData 最新版本（2023-01-04 后无更新需求），被 OpenCore 官方文档列为 Recommended；OpenCorePkg 自带的 `OpenHfsPlus.efi` 虽仍在维护，但官方文档注明其约慢 3 倍且未经过安全审计。两者二选一，不要同时加载。
 
 ### UEFI → APFS
 

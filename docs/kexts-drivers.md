@@ -7,12 +7,12 @@
 | 驱动 | 来源 | 日期 | 用途 |
 | --- | --- | --- | --- |
 | `HfsPlus.efi` | Apple 原版 HFS+ 驱动（OcBinaryData） | 2023-01-04 | 读取 HFS+ 卷（安装盘、恢复盘等） |
-| `OpenCanopy.efi` | Acidanthera OpenCorePkg | 2026-12-18 | OpenCanopy 图形引导界面 |
-| `OpenRuntime.efi` | Acidanthera OpenCorePkg | 2026-12-18 | OpenCore 运行时服务，必需 |
-| `ResetNvramEntry.efi` | Acidanthera OpenCorePkg | 2026-12-18 | 在引导菜单添加 Reset NVRAM 系统项 |
-| `ToggleSipEntry.efi` | Acidanthera OpenCorePkg | 2026-12-18 | 在引导菜单添加 Toggle SIP 项，切换 SIP |
+| `OpenCanopy.efi` | Acidanthera OpenCorePkg | 2026-12-25 | OpenCanopy 图形引导界面 |
+| `OpenRuntime.efi` | Acidanthera OpenCorePkg | 2026-12-25 | OpenCore 运行时服务，必需 |
+| `ResetNvramEntry.efi` | Acidanthera OpenCorePkg | 2026-12-25 | 在引导菜单添加 Reset NVRAM 系统项 |
+| `ToggleSipEntry.efi` | Acidanthera OpenCorePkg | 2026-12-25 | 在引导菜单添加 Toggle SIP 项，切换 SIP |
 
-`OpenCanopy`、`OpenRuntime`、`ResetNvramEntry`、`ToggleSipEntry` 与 `OpenCore.efi`、`BOOTx64.efi` 为同一批 2026-12-18 的 1.0.9-dev 构建（与 Dortania nightly `OpenCorePkg-f2b0aba` 逐文件 SHA-256 一致）。更新 OpenCore 时这几个文件要一起替换为同版本。
+`OpenCanopy`、`OpenRuntime`、`ResetNvramEntry`、`ToggleSipEntry` 与 `OpenCore.efi`、`BOOTx64.efi` 为同一批 2026-12-25 的 1.0.9-dev 构建（与 Dortania nightly `OpenCorePkg-e1340b5` 逐文件 SHA-256 一致）。更新 OpenCore 时这几个文件要一起替换为同版本。
 
 关于 `HfsPlus.efi` 与 `OpenHfsPlus.efi`：
 
