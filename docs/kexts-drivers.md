@@ -49,7 +49,7 @@
 | `SimpleHDA.kext` | 1.0.3 | 启用 | 25.0.0 / — | 在 macOS Tahoe 上恢复原生 AppleHDA，供 AppleALC 使用 |
 | `AppleMCEReporterDisabler.kext` | 1.2 | 启用 | — | 在 AMD 平台禁用 AppleIntelMCEReporter |
 | `RTL812xLucy.kext` | 1.1.3 | 启用 | — | Realtek RTL8125B 2.5GbE 有线网卡驱动（`en0`） |
-| `RestrictEvents.kext` | 1.1.7 | 启用 | — | 默认自动显示正确 CPU 名称、屏蔽 MacPro7,1 的 PCI/内存提示 |
+| `RestrictEvents.kext` | 1.1.7 | 启用 | — | 配合 NVRAM `revpatch=sbvmm,cpuname`：检测 OTA 更新并显示正确 CPU 名称；默认 `revblock=auto` 拦截 PCI/内存通知 |
 | `USBMap.kext` | 1.0 | 启用 | 19.0.0 / — | USB 端口映射（PTXH、XHC0） |
 
 > 部分组件版本高于 GitHub Releases 页面的最新正式版（例如 AppleALC 1.9.9 / 正式版 1.9.8、Lilu 1.7.3 / 正式版 1.7.2、VirtualSMC 1.3.9 / 正式版 1.3.8、WhateverGreen 1.7.2 / 正式版 1.7.1、RestrictEvents 1.1.7 / 正式版 1.1.6、NVMeFix 1.1.4 / 正式版 1.1.3、BlueToolFixup 2.7.3 / 正式版 2.7.2），属于官方 nightly/构建仓库或 RTLAirLink 发布包配套的版本。更新时保持同一来源即可。

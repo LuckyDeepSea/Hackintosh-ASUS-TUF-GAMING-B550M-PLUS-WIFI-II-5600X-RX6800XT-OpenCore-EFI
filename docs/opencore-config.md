@@ -168,6 +168,7 @@ RTLAirLink 文档提到，如果启动卡在 `boot-uuid-media`，可再把 `com.
 | GUID | 变量 | 值 | 说明 |
 | --- | --- | --- | --- |
 | `4D1EDE05-38C7-4A6A-9CC6-4BCCA8B38C14` | `DefaultBackgroundColor` | `00000000` | 引导界面背景色，黑色（Syrah Black） |
+| `4D1FDA02-38C7-4A6A-9CC6-4BCCA8B30102` | `revpatch` | `sbvmm,cpuname` | RestrictEvents：`sbvmm` 检测 OTA 更新，`cpuname` 显示正确 CPU 名称；不启用 `pci` 以免破坏增量更新校验，`revblock` 默认 `auto` 仍拦截 PCI/内存通知。也可写入 `boot-args`（优先级更高） |
 | `7C436110-AB2A-4BBB-A880-FE41995C9F82` | `boot-args` | `alcid=31 agdpmod=pikera -amfipassbeta -btlfxallowanyaddr` | 见下表 |
 | 同上 | `csr-active-config` | `03000000` | SIP 部分关闭（未签名 kext、文件系统保护关闭），`csrutil status` 显示 Custom Configuration |
 | 同上 | `prev-lang:kbd` | `zh-Hans:252` | 默认语言与键盘布局 |

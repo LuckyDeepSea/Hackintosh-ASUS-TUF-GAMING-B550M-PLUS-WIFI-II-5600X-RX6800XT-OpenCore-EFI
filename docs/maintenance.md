@@ -83,6 +83,7 @@
 - **`UEFI/Audio` 关闭**：`AudioSupport=false`、`PickerAudioAssist=false`，不使用开机提示音和语音辅助。`AudioDevice` 路径已指向这台机器的 HDEF，需要时把 `AudioSupport` 改为 `true` 即可；`Resources/Audio` 文件齐全。
 - **双系统 SMBIOS**：`UpdateSMBIOSMode=Custom` + `CustomSMBIOSGuid=true` 是为了让 Windows 看到真实硬件。若改为默认的 `Create` / `false`，Windows 也会读到 `MacPro7,1` 的 SMBIOS。
 - **`HideAuxiliary=true`**：Reset NVRAM、Toggle SIP、Recovery、Time Machine 在主菜单隐藏，按空格展开；如果希望直接显示，把该项改为 `false`。
+- **系统 OTA 更新检测与增量更新**：`MacPro7,1` 的 T2 机型限制导致 Pallas 对黑苹果默认硬件型号不下发更新，需由 `RestrictEvents.kext` + NVRAM `revpatch=sbvmm,cpuname` 让 `softwareupdated` 以 `VMM-x86_64` 查询更新；`cpuname` 保留正确 CPU 名称，默认 `revblock=auto` 仍拦截 PCI/内存通知。不要启用 `auto`/`pci`：`pci` 补丁会改写 `System Information.app` 页内容，导致增量更新 BOM 校验失败（`MSU_ERR_FILESYSTEM_DOESNT_VERIFY` / `FullReplacementRequired`），只能下载约 18 GB 完整包。
 - **三码**：`config.plist` 中的 SMBIOS 三码已脱敏；使用前请生成自己机器的三码（见 README）。
 - **FAT32 拷贝**：确认 `EFI/BOOT/.contentVisibility`、`EFI/OC/.contentVisibility` 拷贝后文件名与内容保持完整（应为 8 字节 `Disabled`）。
 
@@ -92,6 +93,7 @@
 - [ ] 引导界面主题正常（黑底 GoldenGate），鼠标可操作；按空格可看到 Reset NVRAM、Toggle SIP。
 - [ ] BIOS 启动项中 `OpenCore` 位于第一（`LauncherOption=Full`）。
 - [ ] `nvram 4D1EDE05-38C7-4A6A-9CC6-4BCCA8B38C14:UIScale` 有正常输出（OpenCore 按当前分辨率自动计算为 1 或 2）。
+- [ ] `nvram 4D1FDA02-38C7-4A6A-9CC6-4BCCA8B30102:revpatch` 显示 `sbvmm,cpuname`，系统更新能检测到 macOS 26.x 新版本并优先提供增量包。
 - [ ] 内建声卡输出、输入/麦克风正常（AppleALC 1.9.9 布局 31 + SimpleHDA 1.0.3）；DP 音频正常。
 - [ ] GPU 硬件加速正常，双显示器（DisplayPort）输出正常，睡眠/唤醒正常。
 - [ ] 有线网卡 RTL8125B 为 `en0` 且工作正常。
